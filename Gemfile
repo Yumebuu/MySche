@@ -58,7 +58,7 @@ group :test do
   gem "selenium-webdriver"
 end
 gem 'devise'
-gem 'simple_calendar', '~> 2.0'
+gem 'simple_calendar', '~> 3.1'
 gem "ffi", ">= 1.15.5"
 gem "sassc-rails", "~> 2.1"
 gem 'carrierwave' , '~> 1.3' ,  '>= 1.3.1'
