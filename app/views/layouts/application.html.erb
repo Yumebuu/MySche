@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "My Sche" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <script src="https://kit.fontawesome.com/c102691a2d.js" crossorigin="anonymous"></script>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+<body>
+
+   <header class="header">
+
+        <div class="header-logo">
+
+            My<br>
+            Sche
+
+        </div>
+       
+<div class="header-list">
+<ul>
+  <% if user_signed_in? %>
+    <%# ログイン時: カレンダー、マイページ、ログアウト %>
+    <li><%= link_to (raw('📅') + " カレンダー"), root_path %></li>
+    
+    <%# 👇 ログイン時のみ current_user を使って user_path を生成する %>
+    <li><%= link_to (raw('👤') + " マイページ"), user_path(current_user) %></li> 
+    
+    <li><%= button_to 'ログアウト', destroy_user_session_path, method: :delete %></li>
+  <% else %>
+    <%# 未ログイン時: カレンダー、新規登録、ログイン %>
+    <li><%= link_to (raw('📅') + " カレンダー"), root_path %></li>
+    <li><%= link_to "新規登録", new_user_registration_path %></li>
+    <li><%= link_to "ログイン", new_user_session_path %></li>
+  <% end %>
+</ul>
+</div>
+
+ </header>
+ <main>
+  <%= yield %>
+ </main>
+</body>
+</html>               
+        

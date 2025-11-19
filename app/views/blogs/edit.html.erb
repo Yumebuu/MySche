@@ -1,0 +1,55 @@
+<div class="new-post-page-wrapper"> <!-- 中央寄せコンテナ -->
+
+  <h3>新規投稿ページ</h3>
+
+  <div class="new-post-card"> <!-- 白背景カード -->
+
+    <%= form_with(model: @blog, local: true) do |f| %>
+
+    <div class="form-fields-group">
+        <div class="field post-field">
+          <%= f.label :title %>
+          <%= f.text_field :title, class: "post-input" %>
+        </div>
+
+        <div class="field post-field">
+          <%= f.label :start_time %>
+          <%= f.text_field :start_time, class: "post-input" %>
+        </div>
+
+        <div class="field post-field">
+          <%= f.label :event %>
+          <%= f.select :event,
+          [["ご飯会", "ご飯会"],
+          ["スポーツ", "スポーツ"],
+          ["季節文化", "季節文化"],
+          ["日本語カフェ", "日本語カフェ"],
+          ["English_cafe", "English_cafe"],
+          ["その他", "その他"]], include_blank: "選択して下さい", class: "post-select" %>
+        </div>
+
+        <div class="field post-field">
+          <%= f.label :place %>
+          <%= f.text_field :place, class: "post-input" %>
+        </div>
+
+        <div class="field post-field">
+          <%= f.label :image %>
+          <%= f.file_field :image, class: "post-file-input" %>
+        </div>
+
+        <div class="field post-field contents-field">
+          <%= f.label :contents %>
+          <%= f.text_area :contents, rows: 5, class: "post-textarea" %>
+        </div>       
+
+      </div> <!-- .form-fields-group 終了 -->
+
+      <div class="actions post-actions">
+        <%= f.submit "投稿する", class: "post-submit-button" %>
+      </div>
+
+    <% end %>
+
+  </div> <!-- .new-post-card 終了 -->
+</div> <!-- .new-post-page-wrapper 終了 -->

@@ -1,0 +1,423 @@
+header {
+    display: flex;
+    justify-content: space-between; /* ロゴを左、ナビを右に寄せる */
+    align-items: flex-start; /* 上端に揃える */
+    padding: 35px 55px;
+    
+    font-size: 42px;
+    font-weight: 600;
+}
+header-logo {
+    font-size: 30px;
+    line-height: 1; /* 行間を詰める */
+    color: #4a90e2; /* 青系統の文字色 */
+    font-weight: 300;
+}
+/* ナビゲーションリストの設定 */
+.header-nav {
+    display: flex;
+    align-items: center; /* ボタン群を中央に揃える */
+    gap: 10px; /* ボタン間のスペース */
+}
+
+/* 全ボタン共通のスタイル */
+.btn-header {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 15px;
+    border: 1px solid #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    background-color: #fff;
+    color: #333;
+}
+
+/* マイページボタン (現在選択されているボタン) のスタイル */
+.btn-header.mypage-btn.current-page {
+    background-color: #5b9bd5; /* 濃い青色 */
+    color: white;
+    border: 1px solid #5b9bd5;
+}
+
+/* ログアウトボタンの親要素のリストスタイルをリセット */
+.header-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 20px;
+}
+
+/* ログアウトボタンのスタイルを他のボタンに合わせる */
+.header-list ul li {
+    display: inline;
+}
+
+.logout-btn {
+    /* button_toタグはデフォルトで独自のスタイルを持つため、上書きが必要です */
+    background: #fff;
+    border: 1px solid #ccc;
+    color: #333;
+    padding: 8px 15px;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* ページ全体のコンテナ（中央寄せのための設定） */
+.main-content {
+    max-width: 800px;
+    margin: 0 auto; /* コンテンツの中央寄せ */
+    padding-top: 50px;
+}
+
+/* 「マイページ」タイトルのスタイル */
+h1 {
+    text-align: center;
+    font-size: 45px;
+    font-weight: 350;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+
+
+/* マイページリンク/リストのセクション */
+.mypage-links {
+    padding: 0 40px; /* 左右のインデント */
+}
+
+/* 「いいねしたイベント」「投稿したイベント」のリンクスタイル */
+.link-item {
+    font-size: 20px;
+    font-weight: 500;
+    color: #4a90e2; /* リンクの青文字 */
+    border-bottom: 1px solid #eee; /* 区切り線 */
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    padding: 50px;
+}
+
+/* いいねしたイベントの星アイコンとテキストを横並びにする */
+.liked-event-link {
+    display: flex;
+    align-items: center;
+}
+
+/* 星アイコンのスタイル */
+.star-icon {
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+/* イベントリストのスタイル（表示/非表示を想定しない場合はそのまま） */
+.event-list {
+    margin-left: 30px;
+    font-size: 7px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+
+
+
+
+body {
+     background-color: #FCF2EB;
+     color: #5AA5DE;
+}
+
+p {
+     color: black;
+     font-size: 20px;
+     text-align: center;
+    
+}
+/* 「編集する」ボタンのコンテナースタイル */
+.edit-button-container {
+    /* Flexboxを使って子要素（ボタン）を配置 */
+    display: flex;
+    /* 子要素を右端に寄せる */
+    justify-content: flex-end; 
+    /* マイページコンテンツエリア内での位置調整（必要に応じて） */
+    max-width: 800px;
+    margin: 0 auto; 
+    /* 上下の余白 */
+    margin-bottom: 20px;
+    /* main-contentのpaddingに合わせる、またはコンテンツとの位置関係を調整 */
+    padding-right: 20px; 
+}
+
+/* 「Tweet一覧に戻る」ボタンのコンテナースタイル */
+.itiran {
+    /* Flexboxを使って子要素（ボタン）を配置 */
+    display: flex;
+    /* 子要素を右端に寄せる */
+    justify-content: flex-end; 
+    /* マイページコンテンツエリア内での位置調整（必要に応じて） */
+    max-width: 800px;
+    margin: 0 auto; 
+    /* 上下の余白 */
+    margin-bottom: 20px;
+    /* main-contentのpaddingに合わせる、またはコンテンツとの位置関係を調整 */
+    padding-right: 20px; 
+}
+
+
+/* 編集ボタン自体の見た目を調整したい場合 */
+.edit-button-container a {
+    /* リンク（ボタン）のスタイルを整える */
+    color: #4a90e2; /* リンク色 */
+    text-decoration: none; /* 下線を非表示 */
+    font-size: 20px;
+    /* 必要に応じて、paddingやborderなどを追加してボタンらしい見た目に調整できます */
+}
+
+/* ユーザー情報表示エリアのスタイル */
+.user-info-box {
+    /* 背景色を白に設定 */
+    background-color: white; 
+    /* 内側の余白 */
+    padding: 30px 20px; 
+    /* 外側の下の余白（次の要素との間隔） */
+    margin-bottom: 30px; 
+    /* 角丸 */
+    border-radius: 10px; 
+    /* 軽い影（立体感のため） */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); 
+    /* テキストを中央寄せにするため、このコンテナに対してtext-alignを適用 */
+    text-align: center;
+}
+
+/* user-info-box内の<p>タグのスタイルを調整（必要に応じて） */
+.user-info-box p {
+    /* <p>タグのmarginを調整して行間を整える */
+    margin: 10px 0;
+}
+
+
+
+
+/* ==================================== */
+/* 新規登録 / ログインページのスタイル追加 */
+/* ==================================== */
+
+/* ページ全体のコンテナ（コンテンツを画面中央に配置） */
+.signup-page {
+    /* 画面全体の中央に配置するためのFlexbox設定 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* ヘッダーやフッターを考慮して高さを調整 */
+    min-height: calc(100vh - 100px); /* 例: 画面高からヘッダー分の高さを引く */
+    
+}
+
+/* 白背景のフォームコンテナ（カード型） */
+.signup-container {
+    background-color: white;
+    padding: 50px 40px;
+    border-radius: 20px; /* 角丸 */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05); /* 軽い影 */
+    width: 100%;
+    max-width: 450px; /* カードの最大幅を設定 */
+    text-align: center; /* タイトルや説明文を中央寄せ */
+}
+
+/* フォームタイトル */
+.form-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* フォームの説明文 */
+.form-description {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* フォームグループ（ラベルと入力フィールドのセット） */
+.form-group {
+    display: flex; /* Flexboxでラベルと入力フィールドを配置 */
+    flex-wrap: wrap; /* 小さな画面で折り返すように */
+    align-items: center;
+    margin-bottom: 15px;
+    
+    /* ラベルのスタイル */
+    label {
+        font-size: 15px;
+        color: #333;
+        font-weight: 500;
+        /* ラベルを左に寄せ、幅を調整 */
+        flex: 0 0 120px; 
+        text-align: left;
+        white-space: normal;
+    }
+    
+    /* 入力フィールドのコンテナ */
+    br {
+        display: none; /* ラベルと入力フィールドを横並びにするため改行を非表示 */
+    }
+}
+
+/* 入力フィールド共通のスタイル */
+.form-input {
+    flex: 1; /* 残りの幅をすべて使用 */
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none; /* フォーカス時のデフォルト枠線を消す */
+    transition: border-color 0.2s;
+    /* デザイン画像に合わせて背景色を薄いグレーにする */
+    background-color: #f7f7f7; 
+}
+
+.form-input:focus {
+    border-color: #4a90e2; /* フォーカス時に青い枠線 */
+    background-color: #fff;
+}
+
+/* フォームの送信ボタン */
+.submit-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    background-color: #333; /* 黒い背景 */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-button:hover {
+    background-color: #555;
+}
+
+/* 既にアカウントをお持ちの方はこちら (リンク部分) */
+.signup-links {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+    
+    /* _links.html.erb の a タグのスタイルを調整 */
+    .links a {
+        color: #4a90e2;
+        text-decoration: none;
+        font-weight: 500;
+        display: block; /* リンクを新しい行に配置 */
+        margin-top: 5px;
+    }
+}
+
+
+/* new.html.erb に合わせたCSS/SCSS */
+
+/* フォーム全体を中央に寄せるコンテナ */
+.new-post-container {
+    max-width: 600px; 
+    margin: 0 auto;
+    padding-top: 50px; 
+    /* ★ 修正: 左右にパディングを追加 (例: 20px) */
+    padding-left: 20px;
+    padding-right: 20px;
+}
+/* フォームのヘッダー */
+.new-post-container h3 {
+    text-align: center; /* タイトルを中央揃えに */
+    margin-bottom: 30px;
+    font-size: 1.5em;
+}
+
+/* 各フォームフィールド（ラベルと入力欄のペア） */
+.field {
+    display: flex; 
+    align-items: center; 
+    margin-bottom: 15px; 
+    /* ★ 修正: 左側に余白を追加（項目名とフォームコンテナの左端の間隔） */
+    padding-left: 390px; /* 適切な値に調整してください */
+}
+
+/* ラベルのスタイル */
+.field label {
+    width: 120px;
+    text-align: left;
+    font-weight: bold;
+    margin-right: 10px;
+    color: #5AA5DE; 
+    font-size: 17px; 
+    position: relative; /* 今の位置を基準 */
+    left: 0px;
+}
+
+/* 入力フィールドのスタイル (text_field, select, file_field, text_area) */
+.field input[type="text"],
+.field select,
+.field textarea,
+.field input[type="file"] {
+    flex-grow: 1; 
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; 
+    position: relative; /* 今の位置を基準 */
+   
+    
+    /* ★ 修正/変更ポイント ★ */
+    /* 入力フィールドの最大幅を固定します。 */
+    /* 適切な幅（例: 400px）を設定してください。 */
+    max-width: 600px; /* ここを希望の幅に変更 */
+    /* (元の設定は max-width: calc(100% - 130px); でしたが、具体的なピクセル値で固定します) */
+    
+    line-height: normal;
+    height: 38px;
+}
+
+/* ファイル選択フィールドの調整 */
+.field input[type="file"] {
+    /* ファイル選択フィールドはブラウザのデフォルトスタイルが強く、高さ調整が難しい場合があります。 */
+    /* 2枚目の画像では「ファイルを選択」ボタンとファイル名表示部分が横に並び、他のフィールドと同じくらいの高さを保っています。*/
+    /* `height: 38px;` はブラウザによっては効かないため、もし高さが合わない場合はこの行を削除してください。*/
+}
+/* contents (text_area) の調整 */
+.field textarea {
+    height: 100px;
+    resize: vertical;
+    padding: 8px;
+    /* ★ 修正: textareaも同じ最大幅を適用 */
+    max-width: 600px; /* ここを希望の幅に変更 */
+}
+
+/* 投稿ボタンの調整 */
+input[type="submit"] {
+    display: block; /* ブロック要素にして中央寄せしやすくする */
+    margin: 65px auto 0; /* 上部に余白、左右中央寄せ */
+    padding: 10px 20px;
+    background-color: #f7e089; /* 2枚目の写真のボタンの色に近い色 */
+    color: rgb(8, 8, 8);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    /* ボタンの幅を固定したい場合は width: auto; の代わりに width: 150px; などと指定 */
+}
+
+/* ボタンにマウスオーバーした時のスタイル */
+input[type="submit"]:hover {
+    background-color: #f5d45d;
+}

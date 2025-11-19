@@ -1,0 +1,39 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>タイトル</strong>
+  <%= @blog.title %>
+</p>
+
+<p>
+  <strong>時間</strong>
+  <%= @blog.start_time.strftime("%Y-%m-%d %H:%M") %>
+</p>
+
+<p>
+  <strong>内容</strong>
+  <%= @blog.content %>
+</p>
+
+<% if user_signed_in? %>
+     <% if current_user.already_liked?(@blog) %>
+        <%= link_to blog_like_path(id: @blog.id, blog_id: @blog.id), data: { turbo_method: :delete } do %>
+          <i class="fa-solid fa-star"></i><%= @blog.likes.count %>
+        <% end %>
+     <% else %>
+        <%= link_to blog_likes_path(id: @blog.id, blog_id: @blog.id), data: { turbo_method: :post }  do %>
+            <i class="fa-solid fa-star"></i><%= @blog.likes.count %>
+        <% end %>
+     <% end %>
+<% else %>
+    <i class="fa-solid fa-star"></i><%= @blog.likes.count %>
+<% end %>
+  <%= link_to "編集する", edit_blog_path(@blog.id) %>
+</div>
+
+<h2>いいねしたユーザー</h2>
+<% @blog.liked_users.each do |user| %>
+  <li><%= user.email %></li>
+<% end %>
+<%= link_to 'Back', blogs_path %>
+

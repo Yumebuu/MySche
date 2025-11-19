@@ -1,0 +1,43 @@
+<div class="signup-page"> <!-- 新規登録ページと同じ中央寄せコンテナ -->
+  <div class="signup-container"> <!-- 白背景カードコンテナ -->
+
+    <h2 class="form-title">ログイン</h2>
+
+    <p class="form-description">
+      メールアドレスとパスワードを入力して<br>
+      ログインしましょう
+    </p>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      
+      <div class="field form-group">
+        <%= f.label :email, "メールアドレス" %><br />
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-input" %>
+      </div>
+
+      <div class="field form-group">
+        <%= f.label :password, "パスワード" %><br />
+        <%= f.password_field :password, autocomplete: "current-password", class: "form-input" %>
+      </div>
+
+      <% if devise_mapping.rememberable? %>
+        <!-- 「Remember me」は、画像にはないので非表示にするか、デザインを調整します。 -->
+        <!-- ここでは画像に合わせて一時的に非表示にします。必要であれば後で追加できます。 -->
+        <!-- <div class="field form-group">
+          <%= f.check_box :remember_me %>
+          <%= f.label :remember_me, "ログイン情報を保存" %>
+        </div> -->
+      <% end %>
+
+      <div class="actions">
+        <%= f.submit "ログイン", class: "submit-button" %>
+      </div>
+    <% end %>
+
+    <div class="signup-links">
+      <p>アカウントをお持ちでない方はこちら</p>
+      <%= render "users/shared/links" %>
+    </div>
+    
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<h1>マイページ</h1>
+<div class="main-content">
+
+
+<div class="user-info-box">
+<p>名前 : <%= @user.name %></p>
+<p>メールアドレス : <%= @user.email %></p>
+<p>プロフィール : <%= @user.profile %></p>
+</div>
+
+<% if @user.image.attached? %>
+     <%= image_tag  @user.image, size: '250x200'%>
+<% end %>
+
+<% if current_user.id == @user.id %>
+  <div class="edit-button-container"><%= link_to "編集する", edit_user_registration_path %>
+</div><% end %>
+
+
+
+<!-- 以下はいいね機能を実装している場合-->
+<div class="mypage-links">
+<h2  class="link-item liked-event-link">
+      <span class="star-icon">⭐</span> いいねしたイベント
+</h2>
+
+<div class="event-list liked-events-list">
+      <% @user.liked_blogs.each do |t| %>
+        <p><%= t.user.name %>: <%= t.title %></p>
+      <% end %>
+</div>
+
+
+
+<h2 class="link-item posted-event-link">投稿したイベント</h2>
+<div class="event-list posted-events-list">
+    <% @user.blogs.each do |t| %>
+      <p><%= t.user.name %>: <%= t.title %>
+     <% end %>
+  </div>
+</div>
+
+
+<div class="itiran">
+<%= link_to "イベント一覧に戻る", blogs_path %>
+</div>
